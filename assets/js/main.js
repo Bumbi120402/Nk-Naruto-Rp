@@ -23,8 +23,8 @@
     soundOn: '<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>',
     soundOff: '<path d="M4 9v6h4l5 4V5L8 9z"/><path d="m17 9 5 6M22 9l-5 6"/>',
     search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/>',
-    bewerbung: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="m10 14 2 2 4-4"/>',
-    abteilungen: '<rect x="3" y="9" width="18" height="12"/><path d="M7 9V5h10v4"/><path d="M3 14h18M10 14v2h4v-2"/>',
+    positionen: '<rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M8 8h8M8 12h8M8 16h5"/><circle cx="17" cy="16" r="1.2" fill="currentColor"/>',
+    refresh: '<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>',
     play: '<path d="M7 4.5v15l12.5-7.5z" fill="currentColor" stroke="none"/>',
     pause: '<rect x="6" y="4.5" width="4" height="15" fill="currentColor" stroke="none"/><rect x="14" y="4.5" width="4" height="15" fill="currentColor" stroke="none"/>',
     stop: '<rect x="6" y="6" width="12" height="12" fill="currentColor" stroke="none"/>',
@@ -69,8 +69,7 @@
       ["jutsu.html", "Jutsu", "jutsu", "Alle Techniken durchsuchen"]]],
     ["Server", "regelwerk", [
       ["regelwerk.html", "Regelwerk", "regelwerk", "Was auf dem Server gilt"],
-      ["bewerbung.html", "Bewerbungs-Guide", "bewerbung", "So bewirbst du dich auf hohe Posten"],
-      ["abteilungen.html", "Abteilungen", "abteilungen", "Wer im Dorf welche Aufgabe hat"],
+      ["positionen.html", "Positionsliste", "positionen", "Alle Posten live: offen, besetzt oder per RP"],
       ["faq.html", "FAQ", "faq", "Antworten auf häufige Fragen"],
       ["team.html", "Team", "team", "Die Leute hinter NK"]]],
     ["Community", "social", [
@@ -394,9 +393,6 @@
       (D.wiki || []).forEach((c) => c.pages.forEach((p) => I.push({ type: "Wiki", sub: c.name, title: p.title, text: strip(p.html), url: `wiki.html#${p.id}` })));
       (D.jutsu || []).forEach((j) => I.push({ type: "Jutsu", sub: [j.element, j.rank && "Rang " + j.rank].filter(Boolean).join(", "), title: j.name, text: j.text, url: `jutsu.html?q=${encodeURIComponent(j.name)}` }));
       (D.rules || []).forEach((s, i) => s.items.forEach(([n, d], j) => I.push({ type: "Regelwerk", sub: `§${i + 1}.${j + 1}`, title: n, text: d, url: `regelwerk.html#r${i + 1}` })));
-      ((D.bewerbung || {}).sections || []).forEach((s) => I.push({ type: "Bewerbung", sub: "Bewerbungs-Guide", title: s.title, text: s.items.join(" "), url: "bewerbung.html" }));
-      ((D.bewerbung || {}).posts || []).forEach(([p, r, d]) => I.push({ type: "Posten", sub: r, title: p, text: d, url: "bewerbung.html" }));
-      Object.entries(D.abteilungen || {}).forEach(([v, L]) => (L || []).forEach((d) => I.push({ type: "Abteilung", sub: v, title: d.name, text: d.text, url: "abteilungen.html#" + v.toLowerCase() })));
       (D.faq || []).forEach(([q, a], k) => I.push({ type: "FAQ", title: q, text: a, url: `faq.html#faq-${k + 1}` }));
       (D.news || []).forEach((n) => I.push({ type: "News", sub: n.date, title: n.title, text: n.text, url: "news.html" }));
       (D.changelog || []).forEach((v) => I.push({ type: "Changelog", sub: v.version && "Version " + v.version, title: v.title || "Version " + v.version, text: (v.changes || []).map((c) => c[1]).join(" "), url: "changelog.html" }));
@@ -564,7 +560,7 @@
     home() {
       $("#hero-sub").textContent = S.slogan || "";
       serverStatus($("#status"));
-      $("#hero-actions").innerHTML = discordBtn() + `<a class="btn btn-ghost" href="regelwerk.html">Zum Regelwerk</a>`;
+      $("#hero-actions").innerHTML = discordBtn() + `<a class="btn btn-ghost" href="positionen.html">${icon("positionen")}Positionsliste</a><a class="btn btn-ghost" href="regelwerk.html">Zum Regelwerk</a>`;
       countdownTag($("#tag-cd"));
       $("#home-news").innerHTML = D.news.length
         ? `<div class="scroll">${newsSorted().slice(0, 3).map(newsHTML).join("")}</div>`
@@ -789,6 +785,8 @@
         ${(S.live || {}).url && (S.live || {}).key ? `<h2>Anzeige der Besucher</h2>
         <p>Oben auf der Seite zeigen wir an, wie viele Personen die Website gerade geöffnet haben. Dafür baut dein Browser eine Verbindung zu Supabase auf (Supabase Inc.), einem Dienst, dessen Server für unser Projekt in Frankfurt am Main stehen. Übertragen werden deine IP-Adresse, die für den Verbindungsaufbau technisch nötig ist, und eine zufällige Kennung, die bei jedem Seitenaufruf neu erzeugt und nicht gespeichert wird. Es werden keine Cookies gesetzt und keine Profile gebildet. Sobald du die Seite schließt, bist du nicht mehr mitgezählt. Rechtsgrundlage ist unser berechtigtes Interesse, die aktuelle Aktivität auf der Website anzuzeigen (Art. 6 Abs. 1 lit. f DSGVO). Datenschutzerklärung von Supabase: <a href="https://supabase.com/privacy" target="_blank" rel="noopener">supabase.com/privacy</a>.</p>` : ""}
         ${(S.status || {}).statusUrl ? `<h2>Serverstatus</h2><p>Für die Statusanzeige ruft dein Browser Daten von ${esc(new URL(S.status.statusUrl, location.href).hostname)} ab. Dabei wird deine IP-Adresse an diesen Server übermittelt (Art. 6 Abs. 1 lit. f DSGVO).</p>` : ""}
+        ${(D.positionen || {}).csv ? `<h2>Positionsliste</h2>
+        <p>Die Positionsliste wird live aus einer veröffentlichten Tabelle bei Google Sheets geladen (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland). Dafür ruft dein Browser beim Öffnen der Seite „Positionsliste“ und danach etwa einmal pro Minute die Tabelle direkt bei Google ab. Dabei wird deine IP-Adresse an Google übermittelt. Eine Übermittlung in die USA ist möglich; Google ist nach dem EU-US Data Privacy Framework zertifiziert. Andere Seiten dieser Website laden nichts von Google. Rechtsgrundlage ist unser berechtigtes Interesse, die aktuelle Besetzung der Posten anzuzeigen (Art. 6 Abs. 1 lit. f DSGVO). Datenschutzerklärung von Google: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>.</p>` : ""}
         <h2>Links zu anderen Seiten</h2>
         <p>Auf dieser Website verlinken wir auf Discord, soziale Netzwerke und andere Seiten. Es handelt sich um einfache Links: Erst wenn du sie anklickst, wird die fremde Seite geladen. Ab dann gilt die Datenschutzerklärung des jeweiligen Anbieters.</p>
         <h2>Vorlesen der Lore</h2>
@@ -824,37 +822,93 @@
         <p>Es gilt das Recht der Bundesrepublik Deutschland.</p>
         <p class="fine">Stand: ${esc((D.legal || {}).updated || "November 2026")}</p></div>`;
     },
-    bewerbung() {
-      const B = D.bewerbung || {}, el = $("#guide");
-      if (!B.sections) { el.innerHTML = sealed("Der Guide folgt bald", "Hier steht bald, was in eine gute Bewerbung gehört."); return; }
-      const G = B.goals || {}, C = B.checklist || [];
-      el.innerHTML = `${B.intro ? `<p class="guide-intro">${esc(B.intro)}</p>` : ""}
-        ${(B.posts || []).length ? `<section class="guide-block"><h2>Für welche Posten</h2><div class="table-wrap"><table class="posts"><thead><tr><th>Posten</th><th>Voraussetzung</th><th>Aufgabe</th></tr></thead><tbody>${B.posts.map(([p, r, d]) => `<tr><td><b>${esc(p)}</b></td><td>${esc(r)}</td><td>${p === "Leitung einer Abteilung" ? 'Siehe <a href="abteilungen.html">Abteilungen</a>.' : esc(d)}</td></tr>`).join("")}</tbody></table></div></section>` : ""}
-        ${(B.steps || []).length ? `<section class="guide-block"><h2>Ablauf</h2><ol class="guide-steps">${B.steps.map(([h, d]) => `<li><b>${esc(h)}</b><span>${esc(d)}</span></li>`).join("")}</ol></section>` : ""}
-        <section class="guide-block"><h2>Worauf wir achten</h2><div class="guide-rules">${B.sections.map((s) => `<article class="guide-rule" id="g-${esc(s.title.toLowerCase().replace(/[^a-zäöüß]+/g, "-"))}"><h3>${esc(s.title)}</h3><ul>${s.items.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></article>`).join("")}</div></section>
-        ${(G.bad || G.good) ? `<section class="guide-block"><h2>${esc(B.goalsTitle || "Ziele: schwach und stark")}</h2><div class="guide-goals">
-          <div class="gg bad"><h3>So eher nicht</h3>${(G.bad || []).map(([g, w]) => `<div class="gg-item"><p class="q">${esc(g)}</p><p class="why">${esc(w)}</p></div>`).join("")}</div>
-          <div class="gg good"><h3>So wird es gut</h3>${(G.good || []).map(([g, w]) => `<div class="gg-item"><p class="q">${esc(g)}</p><p class="why">${esc(w)}</p></div>`).join("")}</div></div></section>` : ""}
-        ${C.length ? `<section class="guide-block"><h2>Vor dem Einreichen</h2><div class="scroll guide-check"><p class="gc-count" aria-live="polite"></p><ul>${C.map((x, i) => `<li><label><input type="checkbox" data-i="${i}"><span>${esc(x)}</span></label></li>`).join("")}</ul>
-          <div class="gc-done" hidden><b>Alles abgehakt.</b><span>Dann ab in den Discord damit.</span>${discordBtn("btn", "Bewerbung einreichen")}</div></div></section>` : ""}`;
-      const boxes = el.querySelectorAll(".guide-check input"), cnt = el.querySelector(".gc-count"), done = el.querySelector(".gc-done");
-      const upd = () => { const n = [...boxes].filter((b) => b.checked).length; if (cnt) cnt.textContent = `${n} von ${boxes.length} erledigt`; if (done) done.hidden = n !== boxes.length; };
-      boxes.forEach((b) => b.addEventListener("change", upd)); upd();
-    },
-    abteilungen() {
-      const A = D.abteilungen || {}, el = $("#depts"), V = Object.keys(A).filter((k) => (A[k] || []).length);
-      if (!V.length) { el.innerHTML = sealed("Noch keine Abteilungen eingetragen", "Hier steht bald, welche Abteilungen es in den Dörfern gibt und wer sie leitet."); return; }
-      const col = (n) => villageColor(n);
-      const draw = (i) => {
-        const v = V[i];
-        el.querySelectorAll(".lore-tabs button").forEach((b) => b.setAttribute("aria-selected", String(+b.dataset.i === i)));
-        el.querySelector(".dept-grid").innerHTML = A[v].map((d) => `<article class="dept" style="--lc:${esc(col(v))}"><h3>${esc(d.name)}</h3><p>${esc(d.text)}</p>
-          <dl>${d.access ? `<div><dt>Zugang</dt><dd>${esc(d.access)}</dd></div>` : ""}<div><dt>Leitung</dt><dd${d.lead ? "" : ' class="open"'}>${d.lead ? esc(d.lead) : "offen"}</dd></div></dl></article>`).join("");
+    positionen() {
+      const P = D.positionen || {}, el = $("#positionen");
+      if (!P.csv) { el.innerHTML = sealed("Die Positionsliste folgt bald", "Hier siehst du bald live, welche Posten in den Dörfern frei sind."); return; }
+      /* CSV aus Google Sheets lesen (mit Anführungszeichen und Zeilenumbrüchen in Zellen) */
+      const parseCSV = (t) => {
+        const rows = []; let row = [], f = "", q = false;
+        for (let i = 0; i < t.length; i++) {
+          const c = t[i];
+          if (q) { if (c === '"') { if (t[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+          else if (c === '"') q = true;
+          else if (c === ",") { row.push(f); f = ""; }
+          else if (c === "\n" || c === "\r") { if (c === "\r" && t[i + 1] === "\n") i++; row.push(f); rows.push(row); row = []; f = ""; }
+          else f += c;
+        }
+        if (f || row.length) { row.push(f); rows.push(row); }
+        return rows.map((r) => r.map((x) => x.trim()));
       };
-      el.innerHTML = `<div class="lore-tabs" role="tablist" aria-label="Dörfer">${V.map((v, i) => `<button type="button" role="tab" data-i="${i}" aria-selected="false" style="--lc:${esc(col(v))}">${esc(v)}</button>`).join("")}</div><div class="dept-grid"></div>`;
-      el.querySelector(".lore-tabs").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { draw(+b.dataset.i); history.replaceState(null, "", "#" + V[+b.dataset.i].toLowerCase()); } });
-      const h = decodeURIComponent(location.hash.slice(1)).toLowerCase();
-      draw(Math.max(0, V.findIndex((v) => v.toLowerCase().startsWith(h) && h)));
+      /* Abschnitte erkennen: Titelzeile, dann Kopfzeile mit "Dorf", dann Einträge bis zur Leerzeile */
+      const readSections = (rows) => {
+        const out = []; let title = "", cur = null;
+        rows.forEach((r) => {
+          const filled = r.filter(Boolean);
+          if (!filled.length) { cur = null; return; }
+          if (r[0].toLowerCase() === "dorf") { cur = { title: title || "Positionen", head: r, items: [] }; out.push(cur); return; }
+          if (cur) { cur.items.push(r); return; }
+          if (filled.length === 1) title = filled[0];
+        });
+        return out.filter((x) => x.items.length);
+      };
+      const stKey = (s) => { const n = String(s).toLowerCase(); return n.startsWith("bes") ? "besetzt" : n.startsWith("rp") ? "rp" : n.startsWith("off") || n.startsWith("frei") ? "offen" : "anders"; };
+      const vCol = (v) => villageColor(v);
+      const F = { v: "", s: "", q: "" };
+      let SECS = [], stamp = null, busy = false;
+      el.innerHTML = `<div class="pos-top"><div class="pos-stats" aria-live="polite"></div>
+        <div class="pos-live"><span class="pos-dot"></span><span class="pos-time">Lade Liste …</span><button type="button" class="btn btn-ghost pos-reload">${icon("refresh")}Aktualisieren</button></div></div>
+        <div class="pos-tools"><input class="search" type="search" placeholder="Posten, Clan oder Spieler suchen" aria-label="Posten suchen">
+        <div class="chips pos-chips"></div></div><div class="pos-list"></div>
+        <p class="fine pos-note">Die Liste kommt live aus unserer Google-Tabelle. Änderungen sind nach wenigen Minuten hier sichtbar.${P.sheet ? ` <a href="${esc(P.sheet)}" target="_blank" rel="noopener">Tabelle öffnen</a>` : ""}</p>`;
+      const list = el.querySelector(".pos-list");
+      const draw = () => {
+        const all = SECS.flatMap((s) => s.items);
+        const cnt = { offen: 0, besetzt: 0, rp: 0 };
+        all.forEach((r) => { const k = stKey(r[4]); if (k in cnt) cnt[k]++; });
+        const total = cnt.offen + cnt.besetzt + cnt.rp;
+        const quote = total ? Math.round((cnt.besetzt / total) * 1000) / 10 : 0;
+        el.querySelector(".pos-stats").innerHTML = [["Gesamt-Slots", total, ""], ["Offen", cnt.offen, "offen"], ["Besetzt", cnt.besetzt, "besetzt"], ["Per RP", cnt.rp, "rp"], ["Belegung", String(quote).replace(".", ",") + " %", ""]]
+          .map(([l, n, k]) => `<div class="pos-stat${k ? " st-" + k : ""}"><b>${esc(n)}</b><span>${l}</span></div>`).join("");
+        const villages = [...new Set(all.map((r) => r[0]).filter(Boolean))];
+        el.querySelector(".pos-chips").innerHTML = `<span class="chip-label">Dorf</span>${[["", "Alle"], ...villages.map((v) => [v, v])].map(([v, l]) => `<button type="button" class="chip" data-k="v" data-v="${esc(v)}" aria-pressed="${F.v === v}">${esc(l)}</button>`).join("")}
+          <span class="chip-label">Status</span>${[["", "Alle"], ["offen", "Offen"], ["besetzt", "Besetzt"], ["rp", "Per RP"]].map(([v, l]) => `<button type="button" class="chip" data-k="s" data-v="${v}" aria-pressed="${F.s === v}">${l}</button>`).join("")}`;
+        const q = F.q.toLowerCase();
+        const html = SECS.map((s) => {
+          const items = s.items.filter((r) => (!F.v || r[0] === F.v) && (!F.s || stKey(r[4]) === F.s) && (!q || r.join(" ").toLowerCase().includes(q)));
+          if (!items.length) return "";
+          const v = s.items[0][0];
+          return `<section class="pos-sec" style="--lc:${esc(vCol(v))}"><h2>${esc(s.title)}</h2><div class="table-wrap"><table class="pos-table"><thead><tr>${["Dorf", s.head[1] || "Clan", "Position", "Rang", "Status", "Spieler"].map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>
+            ${items.map((r) => { const k = stKey(r[4]), free = /^frei/i.test(r[5] || "") || !r[5];
+              return `<tr><td class="pv">${esc(r[0])}</td><td><b>${esc(r[1])}</b></td><td>${esc(r[2])}</td><td class="pr">${esc(r[3])}</td><td><span class="pos-badge st-${k}">${esc(r[4] || "–")}</span></td><td class="${free ? "pfree" : "pname"}">${esc(r[5] || "Frei")}</td></tr>`; }).join("")}
+            </tbody></table></div></section>`;
+        }).join("");
+        list.innerHTML = html || `<div class="scroll sealed"><div><h3>Nichts gefunden</h3><p>Kein Posten passt zu diesen Filtern.</p></div></div>`;
+      };
+      const ago = () => {
+        if (!stamp) return;
+        const m = Math.floor((Date.now() - stamp) / 60000);
+        el.querySelector(".pos-time").textContent = "Live · aktualisiert " + (m < 1 ? "gerade eben" : `vor ${m} Min.`);
+      };
+      const load = () => {
+        if (busy) return; busy = true;
+        el.querySelector(".pos-live").classList.add("is-loading");
+        fetch(P.csv + (P.csv.includes("?") ? "&" : "?") + "t=" + Date.now(), { cache: "no-store" })
+          .then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); })
+          .then((t) => { const S2 = readSections(parseCSV(t)); if (!S2.length) throw new Error("leer"); SECS = S2; stamp = Date.now(); el.querySelector(".pos-live").classList.remove("is-error"); draw(); ago(); })
+          .catch(() => {
+            el.querySelector(".pos-live").classList.add("is-error");
+            el.querySelector(".pos-time").textContent = SECS.length ? "Aktualisierung fehlgeschlagen, zeige letzten Stand" : "Liste konnte nicht geladen werden";
+            if (!SECS.length) list.innerHTML = sealed("Liste gerade nicht erreichbar", "Die Positionsliste konnte nicht geladen werden. Versuch es gleich noch einmal.");
+          })
+          .finally(() => { busy = false; el.querySelector(".pos-live").classList.remove("is-loading"); });
+      };
+      el.querySelector(".search").addEventListener("input", (e) => { F.q = e.target.value; draw(); });
+      el.querySelector(".pos-chips").addEventListener("click", (e) => { const b = e.target.closest(".chip"); if (!b) return; F[b.dataset.k] = b.dataset.v; draw(); });
+      el.querySelector(".pos-reload").addEventListener("click", load);
+      load();
+      setInterval(() => { if (!document.hidden) load(); }, Math.max(30, +P.refresh || 60) * 1000);
+      setInterval(ago, 30000);
+      document.addEventListener("visibilitychange", () => { if (!document.hidden && stamp && Date.now() - stamp > 30000) load(); });
     },
     jutsu() {
       const J = D.jutsu || [], el = $("#jutsu");

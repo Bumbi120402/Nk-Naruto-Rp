@@ -338,106 +338,13 @@ window.NK = {
   }
 ],
 
-  /* ------------------------------------------------------------ BEWERBUNGS-GUIDE (bewerbung.html)
-     Auf NK kann jeder ohne Bewerbung spielen. Bewerben muss man sich nur für hohe Posten.
-     posts = welche Posten, mit Voraussetzung. steps = Ablauf. sections = worauf wir achten.
-     goals = schwache und starke Beispiele. checklist = vor dem Einreichen. Alles frei anpassbar. */
-  bewerbung: {
-    intro: "Auf NK brauchst du keine Bewerbung, um zu spielen. Komm in den Discord, erstell deinen Charakter und leg los. Bewerben musst du dich nur, wenn dein Charakter einen hohen Posten übernehmen soll. Diese Posten tragen Verantwortung für andere Spieler. Deshalb wollen wir vorher wissen, was du mit ihnen vorhast.",
-    posts: [
-      ["Kage", "Erfahrener Jōnin", "Führt das Dorf. Wird vom Rat gewählt, die Entscheidung fällt im RP."],
-      ["Berater des Kage", "Erfahrener Jōnin", "Engste Vertraute und Strategen des Kage."],
-      ["Jōnin-Kommandant", "Jōnin", "Führt die Jōnin und das Militär des Dorfes."],
-      ["Jōnin", "Chūnin", "Führt schwere Missionen und bildet Genin-Teams aus."],
-      ["Akademie-Lehrer", "Chūnin", "Unterrichtet die nächste Generation. Drei Posten pro Dorf."],
-      ["Clanleitung", "Mitglied des Clans", "Führt den Clan und seine zwei Mitglieder. Ein Posten pro Clan."],
-      ["Leitung einer Abteilung", "Je nach Abteilung", "Siehe Abteilungen."],
-      ["ANBU", "Keine Bewerbung", "Wer zur ANBU gehört, wird vom Kommandanten ausgewählt."]
-    ],
-    steps: [
-      ["Spielen", "Jeder startet ohne Bewerbung. Sammle Erfahrung im RP und lerne das Dorf kennen."],
-      ["Rang erreichen", "Für viele Posten braucht dein Charakter einen bestimmten Rang. Den erspielst du dir."],
-      ["Freien Posten finden", "Du kannst dich nur auf einen Posten bewerben, der gerade frei ist."],
-      ["Bewerbung schreiben", "Zeig, wer dein Charakter ist und was du mit dem Posten vorhast."],
-      ["Entscheidung", "Das Team prüft deine Bewerbung. Wenn sie passt, wird die Übergabe im RP ausgespielt."]
-    ],
-    sections: [
-      { title: "Dein Charakter", items: [
-        "Wer ist dein Charakter und was hat er im RP bisher erlebt?",
-        "Warum passt gerade er zu diesem Posten?",
-        "Rang und Erfahrung passen zu dem, was der Posten verlangt."
-      ]},
-      { title: "Deine Pläne", items: [
-        "Was willst du mit dem Posten konkret machen? Ein guter Plan beantwortet Wann, Wie und Warum.",
-        "Wie gibst du anderen Spielern damit etwas zu spielen?",
-        "Ein hoher Posten ist kein Preis. Er ist eine Aufgabe für das ganze Dorf."
-      ]},
-      { title: "Verantwortung", items: [
-        "Wie gehst du mit Streit oder schwierigen Spielern um?",
-        "Bist du bereit, Entscheidungen zu treffen, die nicht jedem gefallen?",
-        "Kannst du deinen Posten auch abgeben, wenn du keine Zeit mehr hast?"
-      ]},
-      { title: "Aktivität", items: [
-        "Gib deine Spielzeiten an, zum Beispiel: Montag 18 bis 22 Uhr.",
-        "Ein Posten lebt davon, dass du regelmäßig da bist.",
-        "Wenn du länger weg bist, sag dem Team rechtzeitig Bescheid."
-      ]},
-      { title: "Erfahrung", items: [
-        "Hast du schon einmal einen ähnlichen Posten gespielt, auf NK oder anderswo?",
-        "Was hast du dabei gelernt?",
-        "Keine Erfahrung ist kein Ausschluss. Dann zählen deine Pläne umso mehr."
-      ]},
-      { title: "Was wir ablehnen", items: [
-        "Bewerbungen, in denen nur steht, dass du den Posten willst, aber nicht wofür.",
-        "Pläne, die nur deinem eigenen Charakter nützen.",
-        "Pläne, die andere Spieler oder Clans zu etwas zwingen.",
-        "Bewerbungen auf Posten, die gerade nicht frei sind."
-      ]}
-    ],
-    goalsTitle: "Pläne: schwach und stark",
-    goals: {
-      bad: [
-        ["Ich will Lehrer werden, weil ich gern erkläre.", "Sagt nichts darüber, was im RP passieren wird."],
-        ["Als Hokage mache ich das Dorf stärker.", "Zu allgemein. Wie genau, und was haben andere Spieler davon?"],
-        ["Ich will Clanleitung, weil ich den Clan schon lange spiele.", "Erfahrung ist gut, aber wo ist der Plan für den Clan?"]
-      ],
-      good: [
-        ["Als Akademie-Lehrer will ich einmal pro Woche eine Unterrichtsstunde im RP halten. Jeden Monat gibt es eine kleine Prüfung, bei der die Schüler im Team eine Aufgabe im Wald lösen. Wer besteht, darf beim nächsten Mal einem Jüngeren helfen.", "Fester Rhythmus, klarer Ablauf und Spiel für viele Schüler."],
-        ["Als Clanleitung der Hyūga will ich das Verhältnis zwischen Sōke und Bunke zum Thema machen. Jeden Monat gibt es eine Clanversammlung, bei der auch die Bunke sprechen darf. Die Ältesten werden das nicht mögen. Genau daraus entsteht RP.", "Greift die Lore auf, bezieht den ganzen Clan ein und schafft Reibung."]
-      ]
-    },
-    checklist: [
-      "Der Posten ist gerade frei.",
-      "Mein Charakter hat den nötigen Rang.",
-      "Ich habe erklärt, warum gerade mein Charakter passt.",
-      "Ich habe konkrete Pläne mit Wann, Wie und Warum.",
-      "Meine Pläne geben anderen Spielern etwas zu spielen.",
-      "Ich habe meine Spielzeiten angegeben.",
-      "Ich habe die Rechtschreibung noch einmal geprüft."
-    ]
-  },
-
-  /* ------------------------------------------------------------ ABTEILUNGEN (abteilungen.html)
-     Pro Dorf eine Liste. lead = Name der Leitung, leer = "Leitung offen". access = wer mitmachen kann. */
-  abteilungen: {
-    Konohagakure: [
-      { name: "Führung des Dorfes", text: "Der Hokage und seine Berater. Hier werden die großen Entscheidungen getroffen, von Bündnissen bis zur Besetzung der Posten.", access: "Ernennung", lead: "" },
-      { name: "Missionsbüro", text: "Nimmt Aufträge an, teilt sie nach Rang ein und vergibt sie an die Teams. Nach jeder Mission wird hier Bericht erstattet.", access: "ab Genin", lead: "" },
-      { name: "Ninja-Akademie", text: "Bildet die nächste Generation aus: Grundlagen in Nin-, Tai- und Genjutsu, Chakra-Kontrolle und der Wille des Feuers. Es gibt drei Lehrerposten.", access: "Lehrer ab Chūnin", lead: "" },
-      { name: "Militär", text: "Plant die Verteidigung des Dorfes, führt die Jōnin und koordiniert die Teams an der Grenze. Geleitet vom Jōnin-Kommandanten.", access: "ab Chūnin", lead: "" },
-      { name: "Medizin", text: "Versorgt Verletzte im Dorf und auf Missionen und bildet Medizin-Ninja aus. Iryō-Ninjutsu verlangt die beste Chakra-Kontrolle von allen.", access: "ab Genin", lead: "" },
-      { name: "Dorfpolizei", text: "Sorgt im Dorf für Ordnung und schützt die Bewohner. Seit dem Zweiten Hokage liegt sie in der Verantwortung der Uchiha.", access: "Uchiha und Ernennung", lead: "" },
-      { name: "ANBU", text: "Die geheime Eliteeinheit des Hokage. Wer dazugehört, weiß kaum jemand. Man bewirbt sich nicht, man wird ausgewählt.", access: "Ernennung durch den Kommandanten", lead: "geheim" }
-    ],
-    Sunagakure: [
-      { name: "Führung des Dorfes", text: "Der Kazekage und der Rat. Hier wird über Wasser, Handel und die Grenze entschieden, oft gegen den Willen einzelner Clans.", access: "Ernennung", lead: "" },
-      { name: "Missionsbüro", text: "Verteilt die Aufträge, von denen Suna lebt. Weil das Windreich arm ist, zählt hier jede Mission.", access: "ab Genin", lead: "" },
-      { name: "Ninja-Akademie", text: "Ausbildung mit Schwerpunkt auf Überleben in der Wüste, Fūton und Fallenbau. Es gibt drei Lehrerposten.", access: "Lehrer ab Chūnin", lead: "" },
-      { name: "Militär", text: "Hält die Grenze, schützt die Karawanen und plant die Verteidigung der Schlucht, des einzigen Zugangs zum Dorf.", access: "ab Chūnin", lead: "" },
-      { name: "Medizin", text: "Behandelt Verletzte und kennt sich wie kaum jemand sonst mit Giften und Gegengiften aus.", access: "ab Genin", lead: "" },
-      { name: "Werkstätten", text: "Hier entstehen Puppen, Waffen und Gifte. Sunas Erfindungsgeist kommt aus diesen Räumen.", access: "ab Genin", lead: "" },
-      { name: "Wasserwache", text: "Bewacht die Zisternen und Wasserspeicher, das wertvollste Gut des Dorfes. Seit dem Erlass des Kazekage untersteht sie dem Dorf und nicht mehr den Clans.", access: "ab Genin", lead: "" },
-      { name: "ANBU", text: "Die geheime Eliteeinheit des Kazekage. Ihre Mitglieder kennt nur die Führung.", access: "Ernennung durch den Kommandanten", lead: "geheim" }
-    ]
+  /* ------------------------------------------------------------ POSITIONSLISTE (positionen.html)
+     Die Liste kommt live aus Google Sheets. In Google Sheets: Datei → Freigeben → Im Web veröffentlichen.
+     Den Link hier eintragen, aber mit "pub?output=csv" am Ende statt "pubhtml".
+     refresh = alle wie viele Sekunden die Seite neu lädt (Google selbst aktualisiert ca. alle 5 Minuten). */
+  positionen: {
+    csv: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQWoPcZJKNRRlvEM3Lr53JsgB1XXS34jabxX69YphQG_D3V0JFj3vg_C7znjuqVkrcypE0tfvtPypr1/pub?output=csv",
+    sheet: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQWoPcZJKNRRlvEM3Lr53JsgB1XXS34jabxX69YphQG_D3V0JFj3vg_C7znjuqVkrcypE0tfvtPypr1/pubhtml",
+    refresh: 60
   }
 };

@@ -16,8 +16,7 @@ Die Schriften liegen direkt im Repo (`assets/fonts`), es werden also keine Googl
 | `regelwerk.html` | Regelwerk mit Paragraphen |
 | `team.html` | Team nach Gruppen |
 | `jutsu.html` | Jutsu-Datenbank mit Suche und Filtern (Element, Rang, Art) |
-| `bewerbung.html` | Bewerbungs-Guide für hohe Posten (Kage, Jōnin, Lehrer, Clanleitung …). Spielen geht ohne Bewerbung. Inhalte in `content.js` unter `bewerbung` |
-| `abteilungen.html` | Abteilungen in Konoha und Suna mit Zugang und Leitung. Inhalte unter `abteilungen` |
+| `positionen.html` | Positionsliste: alle Posten in Konoha und Suna, live aus Google Sheets (Status Offen, Besetzt oder RP). Einstellung in `content.js` unter `positionen` |
 | `faq.html` | Häufige Fragen |
 | `dorftest.html` | Dorf-Test mit Ergebnis zum Teilen |
 | `social.html` | Social Media: alle Kanäle (in `content.js` unter `socials`) |
@@ -44,6 +43,7 @@ Bilder legt ihr in `assets/img/` ab und tragt den Pfad ein, z. B. `image: "asset
 Farben stehen oben in `assets/css/style.css` (`--gold`, `--tag`, `--seal` …).
 
 ## Extras
+- **Positionsliste live:** Die Seite lädt die Tabelle direkt aus Google Sheets. In der Tabelle unter *Datei → Freigeben → Im Web veröffentlichen* veröffentlichen und in `content.js` bei `positionen.csv` den Link mit `pub?output=csv` eintragen. Die Seite erkennt die Abschnitte selbst: eine Titelzeile, darunter eine Kopfzeile, die mit „Dorf“ beginnt, dann die Einträge bis zur nächsten Leerzeile. Spalten: Dorf, Fraktion/Clan, Position, Rang, Status, Spieler. Google aktualisiert die veröffentlichte Version etwa alle 5 Minuten.
 - **Suche:** Die Lupe oben (oder Strg+K bzw. „/“) durchsucht Wiki, Jutsu, Regelwerk, FAQ, News, Changelog, Karte und alle Seiten gleichzeitig. Neue Inhalte sind automatisch durchsuchbar.
 - **Trailer:** liegt unter `assets/video/teaser.mp4`, das Vorschaubild unter `assets/img/teaser-poster.webp`.
 - **Discord live:** In `content.js` bei `discordId` die Server-ID eintragen und in Discord unter *Servereinstellungen → Widget* das Widget aktivieren. Dann steht oben „xx online“.
