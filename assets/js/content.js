@@ -58,7 +58,20 @@ window.NK = {
   rules: [],
 
   /* [ "Frage?", "Antwort" ] */
-  faq: [],
+  faq: [
+    ["Was ist NK?", "NK ist ein Naruto-Roleplay-Server. Du spielst deinen eigenen Ninja in der Welt von Naruto, erlebst Missionen, triffst andere Spieler und schreibst die Geschichte deines Dorfes mit."],
+    ["Wann startet der Server?", "Der Server ist gerade noch in Entwicklung. Sobald das Datum feststeht, erscheint auf der Startseite ein Countdown und wir sagen es im Discord an."],
+    ["Wie komme ich auf den Server?", "Tritt unserem Discord bei. Dort findest du alle Infos zum Einstieg, die Ankündigungen und das Team. Den Link findest du oben rechts auf jeder Seite."],
+    ["In welchen Dörfern kann ich spielen?", "Zum Start spielst du in Konohagakure oder Sunagakure. Die anderen Dörfer gibt es in der Welt auch, sie spielen aber erst einmal im Hintergrund."],
+    ["Welches Dorf passt zu mir?", "Mach unseren Dorf-Test unter Community. Ein paar kurze Fragen, und du weißt, wo dein Ninja hingehört."],
+    ["Welche Clans gibt es?", "In Konoha: Uchiha, Hyūga, Senju und Aburame. In Suna: Mugen, Shirogane, Ayakaze und Sabaku. Mehr über jeden Clan steht auf der Welt-Seite und im Wiki."],
+    ["Wie komme ich in einen Clan?", "Jeder Clan hat eine Clanleitung und zwei Mitglieder. Die Plätze sind also begrenzt. Welche gerade frei sind, siehst du in der Positionsliste. Beworben wird sich über unseren Discord."],
+    ["Welche Posten sind gerade frei?", "Das siehst du live in der Positionsliste unter Server. Dort steht bei jedem Posten, ob er offen, besetzt oder per Ernennung im RP vergeben wird."],
+    ["Was bedeutet „RP“ bei einem Posten?", "Diese Posten bekommst du nicht über eine Bewerbung. Sie werden im Rollenspiel vergeben, zum Beispiel wenn der Kage jemanden zu seinem Berater ernennt."],
+    ["Wo finde ich die Regeln?", "Im Regelwerk unter Server. Lies es dir vor dem Start durch, es gilt für alle auf dem Server und im Discord."],
+    ["Wo finde ich Infos über Jutsu und die Welt?", "Im Wiki steht alles über Welt, Clans und Chakra. In der Jutsu-Datenbank kannst du nach Element, Rang und Art suchen. Die Geschichte des Servers findest du unter Welt."],
+    ["Ich habe ein Problem oder eine Frage, die hier nicht steht.", "Mach am besten ein Ticket in unserem Discord auf. So erreicht deine Frage direkt das Team und du bekommst am schnellsten eine Antwort."]
+  ],
 
 
 
