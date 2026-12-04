@@ -315,6 +315,15 @@ p { margin: 0 0 1em; max-width: var(--measure); }
 .member .portrait img { width: 100%; height: 100%; object-fit: cover; }
 .member h3 { font-size: 2rem; margin-bottom: 2px; }
 .member .role { color: var(--gold); font-weight: 700; font-size: .95rem; }
+.member .portrait span { line-height: 1; }
+.member .portrait small { display: block; margin-top: 10px; font: 700 .75rem/1 var(--body); color: #5a5040; text-transform: uppercase; letter-spacing: .08em; text-align: center; }
+.member .portrait:has(small) { place-content: center; }
+.member .ranks { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.member .rank { font-size: .82rem; font-weight: 700; padding: 4px 10px; letter-spacing: .02em; }
+.member .rank.main { background: var(--gold); color: #000; }
+.member .rank.sub { color: var(--gold); box-shadow: inset 0 0 0 1px rgba(255,196,0,.55); }
+.team-group > h2 { display: flex; align-items: center; gap: 22px; margin-bottom: 30px; }
+.team-group > h2::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(255,196,0,.55), rgba(255,196,0,0)); }
 .member p { color: var(--ash); font-size: .95rem; margin-top: 8px; }
 
 .seals-band { overflow: hidden; border-block: 1px solid var(--line); padding: 30px 0; background: var(--ink); }

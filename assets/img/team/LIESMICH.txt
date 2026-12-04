@@ -1,0 +1,2 @@
+Hier die Teambilder ablegen, z. B. djreeps.webp, und in assets/js/content.js beim Team-Mitglied als avatar eintragen.
+Am besten im Hochformat 3:4, etwa 600 x 800 Pixel.
