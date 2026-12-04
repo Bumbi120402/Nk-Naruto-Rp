@@ -70,13 +70,13 @@ window.NK = {
       { name: "Dj Reeps", role: "Inhaber", sub: "", avatar: "assets/img/team/djreeps.webp", text: "" }
     ]},
     { group: "Server Team", members: [
-      { name: "NicoEv", role: "Moderator", sub: "Head Developer", avatar: "", text: "" },
-      { name: "Orca", role: "Supporter", sub: "Developer", avatar: "", text: "" },
-      { name: "Kenny", role: "Supporter", sub: "Lua Developer", avatar: "", text: "" },
-      { name: "Reshi", role: "Supporter", sub: "", avatar: "", text: "" },
-      { name: "Craith", role: "Supporter", sub: "", avatar: "", text: "" },
-      { name: "Taiyo", role: "Supporter", sub: "", avatar: "", text: "" },
-      { name: "Julian", role: "Supporter", sub: "", avatar: "", text: "" }
+      { name: "NicoEv", role: "Moderator", sub: "Head Developer", avatar: "assets/img/team/nicoev.webp", text: "" },
+      { name: "Orca", role: "Supporter", sub: "Developer", avatar: "assets/img/team/orca.webp", text: "" },
+      { name: "Kenny", role: "Supporter", sub: "Lua Developer", avatar: "assets/img/team/kenny.webp", text: "" },
+      { name: "Reshi", role: "Supporter", sub: "", avatar: "assets/img/team/reshi.webp", text: "" },
+      { name: "Craith", role: "Supporter", sub: "", avatar: "assets/img/team/craith.webp", text: "" },
+      { name: "Taiyo", role: "Supporter", sub: "", avatar: "assets/img/team/taiyo.webp", text: "" },
+      { name: "Julian", role: "Supporter", sub: "", avatar: "assets/img/team/julian.webp", text: "" }
     ]}
   ],
 
