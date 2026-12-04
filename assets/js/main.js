@@ -954,7 +954,7 @@
     },
     team() {
       $("#team").innerHTML = D.team.length ? D.team.map((g) => `<section class="team-group"><h2>${esc(g.group)}</h2><div class="members">${g.members.map((m) =>
-        `<article class="member"><div class="portrait">${m.avatar ? `<img src="${esc(m.avatar)}" alt="">` : esc((m.name || "?").slice(0, 1))}</div><h3>${esc(m.name)}</h3><div class="role">${esc(m.role)}</div>${m.text ? `<p>${esc(m.text)}</p>` : ""}</article>`).join("")}</div></section>`).join("")
+        `<article class="member"><div class="portrait">${m.avatar ? `<img src="${esc(m.avatar)}" alt="${esc(m.name)}" loading="lazy">` : `<span>${esc((m.name || "?").slice(0, 1))}</span><small>Bild folgt</small>`}</div><h3>${esc(m.name)}</h3><div class="ranks"><span class="rank main">${esc(m.role)}</span>${m.sub ? `<span class="rank sub">${esc(m.sub)}</span>` : ""}</div>${m.text ? `<p>${esc(m.text)}</p>` : ""}</article>`).join("")}</div></section>`).join("")
         : sealed("Das Team stellt sich bald vor", "Hier findest du demnächst alle, die hinter NK stehen, und wofür sie zuständig sind.");
     }
   };

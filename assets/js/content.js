@@ -62,8 +62,23 @@ window.NK = {
 
 
 
-  /* { group: "Serverleitung", members: [ { name: "DJ Reeps", role: "Serverleitung", avatar: "", text: "" } ] } */
-  team: [],
+  /* Team in Gruppen. role = Hauptrang, sub = Nebenrang (leer lassen, wenn keiner).
+     avatar = Bild, z. B. "assets/img/team/djreeps.webp" (Datei in assets/img/team/ ablegen). Ohne Bild steht der Anfangsbuchstabe da.
+     text = optional ein kurzer Satz zur Person. */
+  team: [
+    { group: "High Team", members: [
+      { name: "Dj Reeps", role: "Inhaber", sub: "", avatar: "", text: "" }
+    ]},
+    { group: "Server Team", members: [
+      { name: "NicoEv", role: "Moderator", sub: "Head Developer", avatar: "", text: "" },
+      { name: "Orca", role: "Supporter", sub: "Developer", avatar: "", text: "" },
+      { name: "Kenny", role: "Supporter", sub: "Lua Developer", avatar: "", text: "" },
+      { name: "Reshi", role: "Supporter", sub: "", avatar: "", text: "" },
+      { name: "Craith", role: "Supporter", sub: "", avatar: "", text: "" },
+      { name: "Taiyo", role: "Supporter", sub: "", avatar: "", text: "" },
+      { name: "Julian", role: "Supporter", sub: "", avatar: "", text: "" }
+    ]}
+  ],
 
   /* ------------------------------------------------------------ JUTSU-DATENBANK
      { name: "Feuerball-Technik", element: "Feuer", rank: "C", type: "Ninjutsu", clan: "", text: "…" }
