@@ -67,7 +67,7 @@ window.NK = {
      text = optional ein kurzer Satz zur Person. */
   team: [
     { group: "High Team", members: [
-      { name: "Dj Reeps", role: "Inhaber", sub: "", avatar: "", text: "" }
+      { name: "Dj Reeps", role: "Inhaber", sub: "", avatar: "assets/img/team/djreeps.webp", text: "" }
     ]},
     { group: "Server Team", members: [
       { name: "NicoEv", role: "Moderator", sub: "Head Developer", avatar: "", text: "" },
